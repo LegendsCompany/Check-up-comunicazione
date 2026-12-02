@@ -1,0 +1,238 @@
+<!-- test --><!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-up comunicazione Legends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool with a radio wink: direct, a little irreverent
+   IDEA a radio signal check: the business is "tuned" and gets its signal strength
+   PICTURE the live question (and then the big grade with a signal meter)
+   COLOUR Legends violet #725DF8 band, ink #15121f, white, ON AIR red #ff3b30 accent
+   TYPE Fraunces display + Inter text
+   LAYOUT violet band with title and progress on top, one question per screen below; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121019);--ink:light-dark(#15121f,#f2f0f8);--soft:light-dark(#5e5873,#b7b1c9);--line:light-dark(#e4e0f0,#2c2838);--vio:#725DF8;--vio-ink:light-dark(#4a35d6,#a99bff);--opt:light-dark(#f6f4fd,#1c1926);--red:#ff3b30}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:var(--vio);color:#fff}
+.wrap{max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:14px}
+.logo{display:flex;align-items:center;height:48px;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.logo img{height:40px;width:auto;display:block;filter:brightness(0) invert(1)}
+.onair{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.onair i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.45;display:block}
+.live .onair i{background:var(--red);opacity:1;box-shadow:0 0 0 3px rgba(255,59,48,.25)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 8px;text-wrap:balance}
+.sub{margin:0;max-width:56ch;opacity:.92}
+.prog{margin-top:22px;display:flex;align-items:center;gap:12px;font-size:14px}
+.bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.28);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:#fff;border-radius:8px;transition:width .3s}
+.area{font-size:14px;font-weight:600;color:var(--vio-ink);margin:0 0 6px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(24px,3.6vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0 0 22px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--opt);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:52px;cursor:pointer}
+.opt:hover{border-color:var(--vio)}
+.opt:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.opt.sel{border-color:var(--vio);background:color-mix(in srgb,var(--vio) 14%,var(--bg))}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.btn{font:600 16px Inter,system-ui,sans-serif;border:0;border-radius:12px;padding:14px 22px;min-height:48px;background:var(--vio);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.link{background:none;border:0;font:500 15px Inter,system-ui,sans-serif;color:var(--soft);cursor:pointer;padding:10px 0}
+.facts{display:flex;flex-wrap:wrap;gap:18px 32px;margin:26px 0;font-size:15px;color:var(--soft)}
+.facts strong{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--ink);font-weight:500}
+.hide{display:none}
+.form{display:grid;gap:16px;max-width:520px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.field input:focus-visible{outline:3px solid var(--vio);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.check input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--vio)}
+.err{color:#d92d20;font-size:14px;min-height:1.2em;margin:0}
+.check a{color:var(--vio-ink)}
+.grade{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center}
+.num{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(72px,14vw,120px);line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.num small{font-size:.32em;font-weight:500;opacity:.8}
+.meter{display:flex;align-items:flex-end;gap:6px;height:64px;margin-bottom:10px}
+.meter span{flex:0 0 14px;border-radius:3px;background:rgba(255,255,255,.28)}
+.meter span.on{background:#fff}
+.label{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3.6vw,30px);font-weight:500;margin:0 0 6px}
+.res p{margin:0}
+h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:24px;margin:0 0 14px}
+.rows{display:grid;gap:12px;margin-bottom:34px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.track{height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.track b{display:block;height:100%;background:var(--vio);border-radius:10px}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.prio{margin:0 0 34px;padding:0;list-style:none;display:grid;gap:18px}
+.prio li{border-left:3px solid var(--vio);padding:2px 0 2px 16px}
+.prio b{display:block;margin-bottom:4px}
+.prio span{color:var(--soft)}
+.cta{border-top:1px solid var(--line);padding-top:24px}
+.cta p{margin:0 0 14px;max-width:60ch}
+.mail{font-weight:600;color:var(--vio-ink)}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+@media(max-width:600px){.grade{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 3em}.row .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.bar b{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top" id="top">
+  <div class="wrap">
+    <div class="brand"><span class="onair"><i></i>ON AIR</span><span class="logo" id="logo"><img src="https://www.legendscompany.com/wp-content/uploads/2025/05/Logo2-completo-orizzontale-350x100-1.png" width="140" height="40" alt="Legends Company"></span></div>
+    <h1 id="title">Check-up della comunicazione in 5 minuti</h1>
+    <p class="sub" id="sub">10 domande per capire come sta comunicando oggi la tua attività. Alla fine ricevi un voto su 10 e le tre cose da sistemare per prime.</p>
+    <div class="prog hide" id="prog"><div class="bar"><b id="barfill"></b></div><span id="count"></span></div>
+    <div class="grade hide" id="grade">
+      <div class="num" id="num"></div>
+      <div><div class="meter" id="meter"></div><p class="label" id="glabel"></p><p id="gtext"></p></div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section id="intro">
+      <div class="facts">
+        <div><strong>10</strong>domande a scelta multipla</div>
+        <div><strong>5</strong>minuti circa</div>
+        <div><strong>3</strong>priorità con la soluzione</div>
+      </div>
+      <p style="max-width:60ch;margin:0 0 24px">Rispondi pensando a com'è la tua comunicazione oggi, non a come vorresti che fosse. Nessuno vede le tue risposte.</p>
+      <button class="btn" id="start">Inizia il check-up</button>
+    </section>
+
+    <section id="quiz" class="hide" aria-live="polite">
+      <p class="area" id="qarea"></p>
+      <h2 id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="nav"><button class="link" id="back">Indietro</button><span></span></div>
+    </section>
+
+    <section id="gate" class="hide">
+      <form class="form" id="gform" novalidate>
+        <div class="field"><label for="g-nome">Nome della tua attività</label><input id="g-nome" autocomplete="organization" required></div>
+        <div class="field"><label for="g-contatto">Email o numero di telefono</label><input id="g-contatto" autocomplete="email" required></div>
+        <label class="check"><input type="checkbox" id="g-privacy"> <span>Ho letto l'<a id="g-plink" href="#" target="_blank" rel="noopener">informativa sulla privacy</a> e accetto che Legends Company usi questo recapito per mostrarmi il risultato.</span></label>
+        <label class="check"><input type="checkbox" id="g-ricontatto"> <span>Voglio essere ricontattato per leggere il risultato insieme (facoltativo).</span></label>
+        <p class="err" id="g-err" role="alert"></p>
+        <div><button class="btn" type="submit" id="g-send">Mostrami il risultato</button></div>
+      </form>
+    </section>
+
+    <section id="result" class="hide res">
+      <h3>Come vai, area per area</h3>
+      <div class="rows" id="areas"></div>
+      <h3 id="ptitle">Le tre cose da sistemare per prime</h3>
+      <ul class="prio" id="prio"></ul>
+      <div class="cta">
+        <p>Alcune correzioni puoi farle da solo già oggi. Per il resto, leggiamo insieme il tuo risultato: un caffè di 20 minuti, in sede a Roma o in videochiamata.</p>
+        <p>Scrivici a <a class="mail" href="mailto:info@legendscompany.com?subject=Il%20mio%20check-up%20della%20comunicazione">info@legendscompany.com</a></p>
+        <button class="btn ghost" id="again">Rifai il check-up</button>
+        
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const AREE=["Farsi trovare","Social","Immagine","Messaggio","Risultati"];
+const Q=[
+ {a:0,t:"Se cerchi il nome della tua attività su Google, cosa trovi?",o:["Una scheda completa: orari, foto recenti, recensioni","Una scheda, ma con orari o foto vecchie","Solo vecchie pagine o siti di altri","Non lo so, non ho mai controllato"],fix:"Aggiorna la scheda Google",tip:"Entra nel profilo della tua attività su Google: correggi orari e telefono e carica 5 foto recenti. Ci vogliono 10 minuti."},
+ {a:0,t:"Dal telefono, un cliente riesce a chiamarti o scriverti con un tocco?",o:["Sì, da sito, Google e social","Solo da alcuni canali","Deve copiare il numero a mano","Non lo so"],fix:"Rendi il contatto immediato",tip:"Aggiungi i pulsanti Chiama e WhatsApp nella bio di Instagram, nella scheda Google e sul sito. Ogni passaggio in più è un cliente perso."},
+ {a:1,t:"Quanto spesso pubblichi sui social?",o:["Ogni settimana, seguendo un piano","Quasi ogni settimana, senza un piano","Quando mi ricordo","Sono fermo da più di un mese"],fix:"Pubblica con costanza",tip:"Scegli due giorni fissi a settimana e prepara i contenuti del mese in un pomeriggio. Meglio due post sicuri che sette improvvisati."},
+ {a:1,t:"I tuoi post dicono al cliente cosa fare dopo? (prenota, chiama, passa a trovarci)",o:["Quasi sempre","A volte","Raramente","Mai"],fix:"Chiudi ogni post con un'azione",tip:"Ogni post finisce con una richiesta precisa: \"prenota al numero in bio\", \"scrivici WhatsApp\", \"passa entro sabato\". Se non chiedi, nessuno agisce."},
+ {a:2,t:"Quando hai rinnovato logo e immagine l'ultima volta?",o:["Negli ultimi 3 anni, ed è uguale ovunque","Più di 3 anni fa, ma è ancora attuale","Più di 5 anni fa, e si vede","Non ho un vero logo"],fix:"Svecchia l'immagine",tip:"Guarda logo e grafiche con gli occhi di un cliente nuovo: sembrano di oggi? Se la risposta è no, non serve rifare tutto, ma serve un piano per aggiornarli."},
+ {a:2,t:"Le foto e i video che pubblichi sono:",o:["Professionali, o curati in luce e inquadratura","Fatti col telefono, ma con cura","Fatti col telefono, di corsa","Presi da internet o da archivi di immagini"],fix:"Cura foto e video",tip:"Da oggi: luce naturale, sfondo pulito, telefono in orizzontale per i prodotti e in verticale per i reel. E solo foto vere della tua attività."},
+ {a:3,t:"Sai dire in una frase perché un cliente dovrebbe scegliere te e non un concorrente?",o:["Sì, e lo uso nei miei contenuti","Sì, ma non lo comunico","Direi \"qualità e professionalità\"","Non saprei"],fix:"Trova il tuo perché",tip:"Scrivi tre cose che i clienti ti dicono quando ti scelgono. La più ricorrente è il tuo messaggio: mettila in bio e nei post."},
+ {a:3,t:"Se copri il logo, i tuoi post si distinguono da quelli dei concorrenti?",o:["Sì, sono riconoscibili","Un po'","Poco","Sembrano uguali"],fix:"Fatti riconoscere",tip:"Scegli un elemento fisso che sia solo tuo: un formato, una rubrica, un modo di fotografare. Dopo un mese ti riconosceranno prima di leggere il nome."},
+ {a:4,t:"Sai quanti clienti ti arrivano da social, Google o sito?",o:["Sì, lo misuro","Ho un'idea abbastanza precisa","Vado a sensazione","No"],fix:"Misura da dove arrivano i clienti",tip:"Da domani chiedi a ogni nuovo cliente \"come ci hai conosciuto?\" e segnalo in un foglio. Tra un mese saprai dove investire."},
+ {a:4,t:"Chi segue oggi la tua comunicazione?",o:["Professionisti, con una strategia","Un freelance o un'agenzia che esegue","Un dipendente o un familiare, nei ritagli di tempo","Io, quando ho tempo"],fix:"Dai alla comunicazione un responsabile",tip:"Che sia una persona interna o esterna, la comunicazione deve avere qualcuno che la segue con un piano e un orario dedicato, non nei ritagli."}
+];
+const BANDS=[
+ {min:8,l:"In onda",d:"Comunichi bene. Il prossimo passo è distinguerti davvero dai concorrenti e trasformare la presenza in clienti misurabili."},
+ {min:6.5,l:"Segnale chiaro, poca direzione",d:"Le basi ci sono. Manca un piano che faccia lavorare la tua comunicazione per i tuoi obiettivi."},
+ {min:5,l:"Segnale disturbato",d:"Ci sei, ma i clienti ti sentono a tratti. Con poche correzioni mirate il salto si vede."},
+ {min:0,l:"Segnale debole",d:"Oggi la tua comunicazione lavora poco per te. È anche il punto da cui si recupera di più, e in fretta."}
+];
+/* CONFIG: indirizzo dell'Apps Script collegato al foglio Google e pagina della privacy */
+const ENDPOINT='';
+const PRIVACY_URL='https://www.legendscompany.com/';
+const $=id=>document.getElementById(id);
+$('g-plink').href=PRIVACY_URL;
+let ans=[],i=0,ord=[];
+const shuffle=()=>Q.map(()=>{const a=[0,1,2,3];for(let k=3;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a});
+const show=(el,on)=>el.classList.toggle('hide',!on);
+const fmt=n=>n.toFixed(1).replace('.',',');
+function render(){
+  const q=Q[i];
+  $('qarea').textContent=AREE[q.a];
+  $('qtext').textContent=q.t;
+  $('opts').innerHTML=ord[i].map(k=>`<button class="opt${ans[i]===3-k?' sel':''}" data-s="${3-k}" id="o${i}-${k}"></button>`).join('');
+  [...$('opts').children].forEach((b,n)=>{b.textContent=q.o[ord[i][n]];b.onclick=()=>pick(+b.dataset.s)});
+  $('barfill').style.width=(i/Q.length*100)+'%';
+  $('count').textContent=`${i+1} di ${Q.length}`;
+  $('back').style.visibility=i?'visible':'hidden';
+}
+function pick(s){
+  ans[i]=s;
+  if(i<Q.length-1){i++;render();$('opts').firstElementChild?.focus({preventScroll:true})}
+  else gate();
+}
+function gate(){
+  show($('quiz'),false);show($('prog'),false);show($('gate'),true);
+  $('title').textContent='Il tuo risultato è pronto';
+  $('sub').textContent='Lascia il nome della tua attività e un recapito, email o telefono, per vedere il voto e le tre cose da sistemare per prime.';
+  show($('sub'),true);
+  window.scrollTo({top:0,behavior:'smooth'});
+  $('g-nome').focus({preventScroll:true});
+}
+const score=()=>{const tot=ans.reduce((a,b)=>a+b,0);return tot/(Q.length*3)*10};
+$('gform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('g-nome').value.trim(),c=$('g-contatto').value.trim();
+  const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c),isTel=/^\+?[\d\s().-]{8,}$/.test(c)&&c.replace(/\D/g,'').length>=8;
+  if(!nome){$('g-err').textContent='Scrivi il nome della tua attività.';$('g-nome').focus();return}
+  if(!isMail&&!isTel){$('g-err').textContent='Scrivi un indirizzo email o un numero di telefono valido.';$('g-contatto').focus();return}
+  if(!$('g-privacy').checked){$('g-err').textContent="Per vedere il risultato serve la presa visione dell'informativa sulla privacy.";return}
+  $('g-err').textContent='';
+  const v=score(),src=new URLSearchParams(location.search).get('src')||'diretto';
+  const data={data:new Date().toISOString(),nome,contatto:c,tipo:isMail?'email':'telefono',voto:+v.toFixed(1),
+    aree:AREE.map((n,a)=>{const s=Q.map((q,k)=>q.a===a?ans[k]:null).filter(x=>x!==null);return n+': '+(s.reduce((x,y)=>x+y,0)/(s.length*3)*10).toFixed(1)}).join(' | '),
+    chi_segue:Q[Q.length-1].o[3-ans[Q.length-1]],ricontatto:$('g-ricontatto').checked,src,
+    risposte:Q.map((q,k)=>q.o[3-ans[k]]).join(' | ')};
+  if(ENDPOINT){try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{})}catch(_){}}
+  show($('gate'),false);result();
+});
+function result(){
+  const voto=score();
+  const band=BANDS.find(b=>voto>=b.min);
+  show($('quiz'),false);show($('prog'),false);show($('sub'),false);show($('gate'),false);show($('result'),true);show($('grade'),true);
+  $('title').textContent='Il tuo segnale';
+  $('num').innerHTML=`${fmt(voto)}<small>/10</small>`;
+  const on=Math.round(voto);
+  $('meter').innerHTML=Array.from({length:10},(_,k)=>`<span class="${k<on?'on':''}" style="height:${18+k*5}px"></span>`).join('');
+  $('glabel').textContent=band.l;$('gtext').textContent=band.d;
+  $('top').classList.toggle('live',voto>=8);
+  $('areas').innerHTML=AREE.map((n,a)=>{
+    const s=Q.map((q,k)=>q.a===a?ans[k]:null).filter(v=>v!==null);
+    const p=s.reduce((x,y)=>x+y,0)/(s.length*3);
+    return `<div class="row"><span>${n}</span><div class="track"><b style="width:${Math.max(p*100,2)}%"></b></div><em>${fmt(p*10)}</em></div>`;
+  }).join('');
+  const weak=Q.map((q,k)=>({q,s:ans[k],k})).filter(x=>x.s<3).sort((x,y)=>x.s-y.s||x.k-y.k).slice(0,3);
+  $('ptitle').textContent=weak.length?(weak.length===1?'La cosa da sistemare per prima':'Le cose da sistemare per prime'):'Niente da sistemare con urgenza';
+  $('prio').innerHTML=weak.length?weak.map(x=>`<li><b>${x.q.fix}</b><span>${x.q.tip}</span></li>`).join(''):'<li><b>Ottimo lavoro</b><span>Hai risposto al meglio a ogni domanda. Il passo successivo è farsi scegliere: parliamone.</span></li>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('start').onclick=()=>{show($('intro'),false);show($('quiz'),true);show($('prog'),true);i=0;ans=[];ord=shuffle();render()};
+$('back').onclick=()=>{if(i>0){i--;render()}};
+$('again').onclick=()=>{ans=[];i=0;$('gform').reset();show($('result'),false);show($('grade'),false);show($('sub'),true);$('sub').textContent='10 domande per capire come sta comunicando oggi la tua attività. Alla fine ricevi un voto su 10 e le tre cose da sistemare per prime.';show($('intro'),true);$('title').textContent='Check-up della comunicazione in 5 minuti';$('top').classList.remove('live');window.scrollTo({top:0})};
+}
+</script>
+</body>
+</html>
